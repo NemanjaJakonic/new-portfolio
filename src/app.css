@@ -3,8 +3,6 @@
   --secondary-color: #3d6d9e;
 }
 
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap');
-
 html,
 body {
   margin: 0;
@@ -248,7 +246,6 @@ textarea:focus {
 input:focus::placeholder,
 textarea:focus::placeholder {
   color: transparent;
-
 }
 
 .submit {
@@ -317,7 +314,7 @@ svg {
 #resume {
   background-color: #1a1a1a;
   height: 100vh;
-  width: 100vw
+  width: 100vw;
 }
 
 #resume h1 {

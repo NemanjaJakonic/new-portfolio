@@ -1,0 +1,130 @@
+[
+	{
+		"id": "2syC0sRY6m5xElr9xGe8nO",
+		"title": "Job Listings",
+		"description": "Express App with Handlebars template engine, MongoDB, JWT authentification and Cloudinary for uploading images. Frontend design is taken from one of Frontend Mentor challenges.",
+		"technologies": [
+			"Express",
+			"Handlebars",
+			"MongoDB",
+			"Materialize",
+			"Jquery"
+		],
+		"technologiesText": "Technologies used: Express, Handlebars, MongoDB, Materialize, Jquery",
+		"code": "https://github.com/NemanjaJakonic/job-listings",
+		"demo": "https://joblistings.up.railway.app/",
+		"live": null,
+		"image": "/images/projects/job-listings.png"
+	},
+	{
+		"id": "6tGebeUETg8focsH7NjMZ5",
+		"title": "Rock, paper, scissors",
+		"description": "My first JavaScript project I did in my learning process, with Bootstrap 4, and Animate.css.\nNow with added scoring system and firebase for tracking scores.",
+		"technologies": [
+			"HTMl",
+			"CSS",
+			"JS",
+			"Bootstrap 4",
+			"Firebase"
+		],
+		"technologiesText": "Technologies used: HTMl, CSS, JS, Bootstrap 4 , Firebase",
+		"code": "https://github.com/NemanjaJakonic/rockpaperscissors",
+		"demo": "https://rockpaperscissors-nemanja.netlify.app",
+		"live": null,
+		"image": "/images/projects/rock-paper-scissors.jpg"
+	},
+	{
+		"id": "6RVsq34XINiZClArnGgWrs",
+		"title": "LyricsApp",
+		"description": " Simple React app for fetching song lyrics, artist, album and song information, using LastFM and Lyrics.ovh API",
+		"technologies": [
+			"ReactJS",
+			"Bootstrap 4"
+		],
+		"technologiesText": "Technologies used: ReactJS, Bootstrap 4",
+		"code": "https://github.com/NemanjaJakonic/LyricsApp",
+		"demo": "https://lyricsapp-nemanja.netlify.app/",
+		"live": null,
+		"image": "/images/projects/lyrics-app.jpg"
+	},
+	{
+		"id": "4GVQqA0jWojKuqAsfRWPjr",
+		"title": "WeatherJS",
+		"description": "Simple weather app with OpenWeather Api",
+		"technologies": [
+			"HTMl",
+			"CSS",
+			"Javascript."
+		],
+		"technologiesText": "Technologies used: HTMl, CSS, Javascript.",
+		"code": "https://github.com/NemanjaJakonic/weatherJS",
+		"demo": "https://nemanja-weatherjs.netlify.app/",
+		"live": null,
+		"image": "/images/projects/weather-js.jpg"
+	},
+	{
+		"id": "3ok7bSyAo3xfuTLMQpPFpq",
+		"title": "Budget App",
+		"description": "Simple MERN stack app for tracking budget.",
+		"technologies": [
+			"MongoDB",
+			"Express",
+			"Node",
+			"ReactJS"
+		],
+		"technologiesText": "Technologies used: MongoDB, Express, Node, ReactJS ",
+		"code": "https://github.com/NemanjaJakonic/budget-app-mern",
+		"demo": "https://budget-app-mern.up.railway.app/",
+		"live": null,
+		"image": "/images/projects/budget-app.jpg"
+	},
+	{
+		"id": "OpbGXmtpgXVzS3DAI2Cbb",
+		"title": "Kokoro",
+		"description": "Project I did for kendo club I train in.Single page, fully responsive.",
+		"technologies": [
+			"HTMl",
+			"CSS",
+			"Javascript",
+			"Jquery"
+		],
+		"technologiesText": "Technologies used: HTMl, CSS, Javascript, Jquery",
+		"code": "https://github.com/NemanjaJakonic/kokoro",
+		"demo": "https://kokoro.netlify.app/",
+		"live": null,
+		"image": "/images/projects/kokoro.jpg"
+	},
+	{
+		"id": "1J2UOj18vgIQYrZnKaUipJ",
+		"title": "Laravel Blog",
+		"description": "This is simple blog I have built while learning Laravel for the project I did for a client.",
+		"technologies": [
+			"HTMl",
+			"CSS",
+			"Bootstrap 4",
+			"Laravel"
+		],
+		"technologiesText": "Technologies used: HTMl, CSS, Bootstrap 4 , Laravel",
+		"code": "https://github.com/NemanjaJakonic/laravel-blog",
+		"demo": "https://laravel-blog-nemanja.herokuapp.com",
+		"live": null,
+		"image": "/images/projects/laravel-blog.jpg"
+	},
+	{
+		"id": "3148cnfqTP6gZVsZTOVzQ2",
+		"title": "Komplet Design",
+		"description": "Fully responsive website for design company.",
+		"technologies": [
+			"HTMl",
+			"CSS",
+			"PHP",
+			"Bootstrap 4",
+			"jQuery"
+		],
+		"technologiesText": "Technologies used: HTMl, CSS, PHP, Bootstrap 4 , jQuery",
+		"code": null,
+		"demo": null,
+		"live": "http://kompletdizajn.rs",
+		"image": "/images/projects/komplet-design.jpg"
+	}
+]

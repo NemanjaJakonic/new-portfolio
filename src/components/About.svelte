@@ -1,8 +1,4 @@
-import React from "react"
-
-const About = () => {
-  return (
-    <section id="about">
+<section id="about">
       <div>
         <h2>About:</h2>
         <p>
@@ -14,7 +10,7 @@ const About = () => {
           focus on ReactJS. When I'm not coding you'll find me swimming, or in a
           dojo training kendo.
         </p>
-        <div className="technologies">
+        <div class="technologies">
           <h5>Technologies I currently know and improving :</h5>
           <svg viewBox="0 0 128 128">
             <title>HTML5</title>
@@ -84,7 +80,3 @@ const About = () => {
         </div>
       </div>
     </section>
-  )
-}
-
-export default About
