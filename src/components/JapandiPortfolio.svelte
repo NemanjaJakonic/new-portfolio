@@ -122,7 +122,7 @@
 <div class="design-japandi min-h-svh">
 	<a
 		href="#main"
-		class="fixed top-20 left-4 z-[60] -translate-y-24 rounded-sm bg-accent px-4 py-2.5 text-sm font-medium text-on-accent shadow-md transition-transform duration-150 focus:translate-y-0"
+		class="fixed top-4 left-4 z-[60] -translate-y-24 rounded-sm bg-accent px-4 py-2.5 text-sm font-medium text-on-accent shadow-md transition-transform duration-150 focus:top-20 focus:translate-y-0"
 	>
 		Skip to content
 	</a>
