@@ -5,7 +5,7 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Japandi Indigo palette — tuned for WCAG AA/AAA across both light and dark modes */
+/* Japandi Indigo palette - tuned for WCAG AA/AAA across both light and dark modes */
 :root {
 	--surface: #fafaf7;
 	--surface-subtle: #f1f2f6;
@@ -47,8 +47,8 @@
 	--color-border: var(--border);
 	--color-border-strong: var(--border-strong);
 
-	--font-display: "Zen Old Mincho", Georgia, serif;
-	--font-body: "Zen Kaku Gothic New", system-ui, -apple-system, sans-serif;
+	--font-display: "Fraunces", Georgia, serif;
+	--font-body: "Manrope", system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
@@ -175,7 +175,28 @@
 	}
 }
 
-/* Section navigation — fixed line slot animated via scaleX (zero layout shift) */
+.top-controls {
+	position: fixed;
+	top: 1rem;
+	right: 1rem;
+	z-index: 50;
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+html[data-design="old"] .theme-toggle {
+	display: none;
+}
+
+@media (min-width: 1024px) {
+	.top-controls {
+		top: 1.5rem;
+		right: 1.5rem;
+	}
+}
+
+/* Section navigation - fixed line slot animated via scaleX (zero layout shift) */
 .design-japandi .nav-link {
 	position: relative;
 	display: inline-flex;

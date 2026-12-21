@@ -1,4 +1,4 @@
-# Nemanja Jakonić — Portfolio
+# Nemanja Jakonić | Portfolio
 
 Personal portfolio rebuilt with **SvelteKit 3**, **Svelte 5** (runes), **Vite 8**, and **Tailwind CSS v4**. The site combines the original [new-portfolio](https://github.com/NemanjaJakonic/new-portfolio) design with the Japandi redesign and lets visitors switch between them.
 
@@ -22,8 +22,8 @@ No CMS, database, or environment variables are required.
 
 ## Branches
 
-- `master` / `new` — combined app with both designs and the New/Old switch
-- `old` — old-design version
+- `master` / `new` - combined app with both designs and the New/Old switch
+- `old` - old-design version
 
 ## Local Development
 
@@ -58,5 +58,5 @@ No environment variables are required.
 
 ## Routes
 
-- `/` — portfolio home page with New/Old design switch
-- `/resume` — resume download page (also available directly at `/Nemanja_Jakonic_resume.pdf`)
+- `/` - portfolio home page with New/Old design switch
+- `/resume` - resume download page (also available directly at `/Nemanja_Jakonic_resume.pdf`)

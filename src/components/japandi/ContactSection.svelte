@@ -130,7 +130,7 @@
 					<p
 						class="border border-accent/40 bg-accent/10 px-3 py-2 text-sm leading-relaxed text-ink"
 					>
-						Thank you for reaching out — I'll get back to you soon.
+						Thank you for reaching out. I'll get back to you soon.
 					</p>
 				{:else if status === "error"}
 					<p class="text-sm text-ink" role="alert">{errorMessage}</p>

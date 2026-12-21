@@ -8,5 +8,5 @@
 </div>
 
 <svelte:head>
-	<title>Resume — Nemanja Jakonić</title>
+	<title>Resume | Nemanja Jakonić</title>
 </svelte:head>
