@@ -178,11 +178,17 @@
 .top-controls {
 	position: fixed;
 	top: 1rem;
+	left: 1rem;
 	right: 1rem;
 	z-index: 50;
 	display: flex;
 	align-items: center;
-	gap: 0.5rem;
+	justify-content: space-between;
+	pointer-events: none;
+}
+
+.top-controls > * {
+	pointer-events: auto;
 }
 
 html[data-design="old"] .theme-toggle {
@@ -192,6 +198,7 @@ html[data-design="old"] .theme-toggle {
 @media (min-width: 1024px) {
 	.top-controls {
 		top: 1.5rem;
+		left: 1.5rem;
 		right: 1.5rem;
 	}
 }

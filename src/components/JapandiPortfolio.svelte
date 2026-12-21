@@ -122,7 +122,7 @@
 <div class="design-japandi min-h-svh">
 	<a
 		href="#main"
-		class="fixed top-4 left-4 z-[60] -translate-y-24 rounded-sm bg-accent px-4 py-2.5 text-sm font-medium text-on-accent shadow-md transition-transform duration-150 focus:translate-y-0"
+		class="fixed top-20 left-4 z-[60] -translate-y-24 rounded-sm bg-accent px-4 py-2.5 text-sm font-medium text-on-accent shadow-md transition-transform duration-150 focus:translate-y-0"
 	>
 		Skip to content
 	</a>
@@ -422,24 +422,22 @@
 
 			<!-- Sticky footer -->
 			<footer
-				class="sticky bottom-0 z-20 mt-8 border-t border-border bg-surface/95 pt-4 pb-4 text-sm text-ink-muted backdrop-blur-md lg:col-span-2"
+				class="sticky bottom-0 z-20 mt-8 border-t border-border bg-surface/95 pt-2 pb-2 text-[11px] text-ink-muted backdrop-blur-md sm:pt-4 sm:pb-4 sm:text-sm lg:col-span-2"
 			>
-				<div
-					class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
-				>
-					<p>© {currentYear} Nemanja Jakonić</p>
+				<div class="japandi-footer-inner">
+					<p class="japandi-footer-copy whitespace-nowrap">© {currentYear} Nemanja Jakonić</p>
 					<nav
 						aria-label="Footer links"
-						class="flex flex-wrap items-center gap-x-5 gap-y-1"
+						class="japandi-footer-links flex items-center gap-x-2.5 gap-y-1 sm:gap-x-5"
 					>
 						<a
 							href="https://github.com/NemanjaJakonic"
 							target="_blank"
 							rel="noopener noreferrer"
-							class="inline-flex min-h-10 items-center gap-2 whitespace-nowrap text-ink-secondary transition-colors duration-200 hover:text-accent"
+							class="inline-flex min-h-7 items-center gap-1 whitespace-nowrap text-ink-secondary transition-colors duration-200 hover:text-accent sm:min-h-10 sm:gap-2"
 						>
 							<svg
-								class="h-4 w-4 shrink-0"
+								class="h-3 w-3 shrink-0 sm:h-4 sm:w-4"
 								viewBox="0 0 24 24"
 								fill="currentColor"
 								aria-hidden="true"
@@ -454,10 +452,10 @@
 							href="https://gitlab.com/NemanjaJakonic"
 							target="_blank"
 							rel="noopener noreferrer"
-							class="inline-flex min-h-10 items-center gap-2 whitespace-nowrap text-ink-secondary transition-colors duration-200 hover:text-accent"
+							class="inline-flex min-h-7 items-center gap-1 whitespace-nowrap text-ink-secondary transition-colors duration-200 hover:text-accent sm:min-h-10 sm:gap-2"
 						>
 							<svg
-								class="h-4 w-4 shrink-0"
+								class="h-3 w-3 shrink-0 sm:h-4 sm:w-4"
 								viewBox="0 0 24 24"
 								fill="currentColor"
 								aria-hidden="true"
@@ -472,10 +470,10 @@
 							href="https://www.linkedin.com/in/nemanja-jakoni%C4%87-521a341a1/"
 							target="_blank"
 							rel="noopener noreferrer"
-							class="inline-flex min-h-10 items-center gap-2 whitespace-nowrap text-ink-secondary transition-colors duration-200 hover:text-accent"
+							class="inline-flex min-h-7 items-center gap-1 whitespace-nowrap text-ink-secondary transition-colors duration-200 hover:text-accent sm:min-h-10 sm:gap-2"
 						>
 							<svg
-								class="h-4 w-4 shrink-0"
+								class="h-3 w-3 shrink-0 sm:h-4 sm:w-4"
 								viewBox="0 0 24 24"
 								fill="currentColor"
 								aria-hidden="true"
@@ -489,10 +487,10 @@
 						<a
 							href="/Nemanja_Jakonic_resume.pdf"
 							download
-							class="inline-flex min-h-10 items-center gap-2 whitespace-nowrap text-ink-secondary transition-colors duration-200 hover:text-accent"
+							class="inline-flex min-h-7 items-center gap-1 whitespace-nowrap text-ink-secondary transition-colors duration-200 hover:text-accent sm:min-h-10 sm:gap-2"
 						>
 							<svg
-								class="h-4 w-4 shrink-0"
+								class="h-3 w-3 shrink-0 sm:h-4 sm:w-4"
 								viewBox="0 0 24 24"
 								fill="none"
 								stroke="currentColor"
@@ -508,28 +506,67 @@
 							</svg>
 							Resume
 						</a>
-						<a
-							href="#about"
-							class="inline-flex min-h-10 items-center gap-2 whitespace-nowrap text-ink-secondary transition-colors duration-200 hover:text-accent"
-						>
-							<svg
-								class="h-4 w-4 shrink-0"
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								stroke-width="1.8"
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								aria-hidden="true"
-							>
-								<path d="M12 19V5" />
-								<path d="m5 12 7-7 7 7" />
-							</svg>
-							Back to top
-						</a>
 					</nav>
+					<a
+						href="#about"
+						class="japandi-footer-top inline-flex min-h-7 items-center justify-end gap-1 whitespace-nowrap text-ink-secondary transition-colors duration-200 hover:text-accent sm:min-h-10 sm:gap-2"
+					>
+						<svg
+							class="h-3 w-3 shrink-0 sm:h-4 sm:w-4"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.8"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<path d="M12 19V5" />
+							<path d="m5 12 7-7 7 7" />
+						</svg>
+						Back to top
+					</a>
 				</div>
 			</footer>
 		</div>
 	</div>
 </div>
+
+<style>
+	.japandi-footer-inner {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		grid-template-areas:
+			"copy top"
+			"links links";
+		align-items: center;
+		gap: 0.25rem 0.75rem;
+	}
+
+	.japandi-footer-copy {
+		grid-area: copy;
+	}
+
+	.japandi-footer-links {
+		grid-area: links;
+		justify-content: center;
+	}
+
+	.japandi-footer-top {
+		grid-area: top;
+		justify-self: end;
+	}
+
+	@media (min-width: 640px) {
+		.japandi-footer-inner {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 1rem;
+		}
+
+		.japandi-footer-links {
+			justify-content: flex-end;
+		}
+	}
+</style>
