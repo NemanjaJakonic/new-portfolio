@@ -1,0 +1,312 @@
+.design-old {
+	--primary-color: #f55e5a;
+	--secondary-color: #3d6d9e;
+	width: 100%;
+	min-height: 100vh;
+	color: white;
+	font-family: "Orbitron", sans-serif;
+	background: transparent;
+	position: relative;
+	z-index: 1;
+}
+
+.design-old *,
+.design-old *::before,
+.design-old *::after {
+	box-sizing: content-box;
+}
+
+.design-old input,
+.design-old textarea,
+.design-old button {
+	font-family: inherit;
+}
+
+.design-old button {
+	all: unset;
+}
+
+.design-old h1,
+.design-old h2,
+.design-old h3 {
+	padding-left: 25px;
+	padding-right: 25px;
+}
+
+.design-old #contact h2,
+.design-old #projects h2,
+.design-old #about h2 {
+	padding-bottom: 20px;
+}
+
+.design-old #tsparticles {
+	z-index: 0;
+	position: fixed;
+	left: 0;
+	top: 0;
+	height: 120%;
+	width: 100%;
+	background-color: #1a1a1a;
+}
+
+.design-old #wrapper {
+	position: relative;
+	z-index: 1;
+	box-sizing: border-box;
+	left: 0;
+	right: 0;
+	top: 0;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	margin: 10px;
+	text-align: center;
+	overflow-x: hidden;
+}
+
+.design-old .logo img {
+	height: 25vh;
+}
+
+.design-old nav {
+	margin: 60px auto;
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+	width: 100%;
+}
+
+.design-old button:hover {
+	cursor: pointer;
+}
+
+.design-old .btn {
+	margin: 15px;
+	border-radius: 3px;
+	text-align: center;
+	text-decoration: none;
+	color: white;
+	padding: 30px 60px;
+	font-size: 1rem;
+	background-color: #0909099c;
+	transition: 0.2s ease;
+}
+
+.design-old .btn:hover {
+	transform: scale(1.07);
+}
+
+.design-old .btn:nth-child(even) {
+	border: 1px solid var(--primary-color);
+}
+
+.design-old .btn:nth-child(even):hover {
+	background: var(--primary-color);
+	border: 1px solid white;
+	color: white;
+	text-decoration: none;
+}
+
+.design-old .btn:nth-child(odd) {
+	border: 1px solid var(--secondary-color);
+}
+
+.design-old .btn:nth-child(odd):hover {
+	background: var(--secondary-color);
+	border: 1px solid white;
+	text-decoration: none;
+}
+
+.design-old .secondary-btn {
+	display: none;
+	position: fixed;
+	bottom: 0;
+	right: 0;
+	padding: 10px 15px;
+	z-index: 10;
+	border-radius: 5px;
+	background: none;
+}
+
+.design-old .project:nth-child(even) {
+	border: 1px solid var(--primary-color);
+}
+
+.design-old .project:nth-child(odd) {
+	border: 1px solid var(--secondary-color);
+}
+
+.design-old .project-container {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-around;
+	flex-flow: row wrap;
+	width: 100%;
+}
+
+.design-old .project {
+	background-position: center;
+	background-size: cover;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	min-height: 250px;
+	margin: 30px;
+	width: 500px;
+	background-color: #0909099c;
+	border-radius: 5px;
+	-webkit-box-shadow: 0rem 0 1rem #000;
+	box-shadow: 0rem 0 1rem #000;
+	-webkit-transition: 0.4s ease-out;
+	transition: 0.4s ease-out;
+	position: relative;
+}
+
+.design-old .project:hover {
+	cursor: pointer;
+}
+
+.design-old .project:hover .btn-project {
+	z-index: 2;
+}
+
+.design-old .overlay {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	border-radius: 5px;
+	transition: all 0.7s ease;
+	z-index: 1;
+}
+
+.design-old .project:hover .overlay {
+	background-color: rgba(0, 0, 0, 0.8);
+}
+
+.design-old .project.btn {
+	padding: 30px 40px;
+}
+
+.design-old .btn-project {
+	z-index: -1;
+	height: 15px;
+}
+
+.design-old .project p {
+	position: relative;
+	z-index: 2;
+	padding: 7px;
+}
+
+.design-old .projects p {
+	margin: auto;
+	z-index: 2;
+	max-width: 500px;
+	min-height: 40px;
+	padding-left: 25px;
+	padding-right: 25px;
+}
+
+.design-old #about {
+	display: flex;
+	flex-direction: column;
+	text-align: center;
+	font-size: 1.1rem;
+	margin-bottom: 60px;
+}
+
+.design-old #about p {
+	text-align: justify;
+	padding: 30px;
+}
+
+.design-old #contact {
+	width: 100%;
+}
+
+.design-old input,
+.design-old textarea {
+	width: 25%;
+	padding: 15px;
+	margin: 30px auto;
+	border: 2px solid transparent;
+}
+
+.design-old label {
+	display: block;
+}
+
+.design-old input:focus,
+.design-old textarea:focus {
+	border: 2px solid var(--secondary-color);
+}
+
+.design-old input:focus::placeholder,
+.design-old textarea:focus::placeholder {
+	color: transparent;
+}
+
+.design-old .submit {
+	padding: 20px;
+	font-size: 1rem;
+	margin: 70px auto 50px;
+}
+
+.design-old .submit:hover {
+	cursor: pointer;
+}
+
+.design-old .intro {
+	height: 200px;
+}
+
+@media only screen and (max-width: 768px) {
+	.design-old .project {
+		width: 90vw;
+		height: 250px;
+	}
+
+	.design-old .intro {
+		height: 300px;
+	}
+}
+
+@media only screen and (max-width: 960px) {
+	.design-old nav {
+		flex-flow: row wrap;
+	}
+
+	.design-old input,
+	.design-old textarea {
+		width: 70%;
+	}
+
+	.design-old .intro {
+		height: 250px;
+	}
+
+	.design-old #main,
+	.design-old #about,
+	.design-old #projects,
+	.design-old #contact {
+		height: 100%;
+	}
+
+	.design-old .btn-project {
+		padding: 20px 30px;
+	}
+}
+
+.design-old svg:hover {
+	fill: var(--secondary-color);
+	cursor: pointer;
+}
+
+.design-old svg {
+	fill: var(--primary-color);
+	width: 60px;
+	padding: 5px;
+}

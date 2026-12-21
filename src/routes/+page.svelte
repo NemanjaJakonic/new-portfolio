@@ -1,18 +1,17 @@
 <script>
+	import { onMount } from "svelte";
 	import projects from "#lib/data/projects.json";
-	import ParticlesCanvas from "../components/ParticlesCanvas.svelte";
-	import Main from "../components/Main.svelte";
-	import Navbar from "../components/Navbar.svelte";
-	import Projects from "../components/Projects.svelte";
-	import About from "../components/About.svelte";
-	import Contact from "../components/Contact.svelte";
+	import experiences from "#lib/data/experiences.json";
+	import { designState } from "#lib/stores/design.svelte.js";
+	import DesignSwitcher from "../components/DesignSwitcher.svelte";
+	import JapandiPortfolio from "../components/JapandiPortfolio.svelte";
+	import OldPortfolio from "../components/OldPortfolio.svelte";
+
+	onMount(() => {
+		designState.sync();
+	});
 </script>
 
-<div id="wrapper">
-	<ParticlesCanvas />
-	<Main />
-	<Navbar />
-	<Projects {projects} />
-	<About />
-	<Contact />
-</div>
+<JapandiPortfolio {projects} {experiences} />
+<OldPortfolio {projects} />
+<DesignSwitcher />

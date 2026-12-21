@@ -1,327 +1,314 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./styles/old.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Japandi Indigo palette — tuned for WCAG AA/AAA across both light and dark modes */
 :root {
-  --primary-color: #f55e5a;
-  --secondary-color: #3d6d9e;
+	--surface: #fafaf7;
+	--surface-subtle: #f1f2f6;
+	--ink: #15171c;
+	--ink-secondary: #434857;
+	--ink-muted: #585e70;
+	--accent: #4f46a8;
+	--accent-strong: #3f368f;
+	--on-accent: #ffffff;
+	--border: #dfe2ea;
+	--border-strong: #c5cad6;
+	--ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+	color-scheme: light;
 }
 
-html,
+.dark {
+	--surface: #12141a;
+	--surface-subtle: #1a1d26;
+	--ink: #e8eaee;
+	--ink-secondary: #bac0ce;
+	--ink-muted: #969eae;
+	--accent: #9a96e2;
+	--accent-strong: #b2afec;
+	--on-accent: #12141a;
+	--border: #282c38;
+	--border-strong: #3a4052;
+	color-scheme: dark;
+}
+
+@theme {
+	--color-surface: var(--surface);
+	--color-surface-subtle: var(--surface-subtle);
+	--color-ink: var(--ink);
+	--color-ink-secondary: var(--ink-secondary);
+	--color-ink-muted: var(--ink-muted);
+	--color-accent: var(--accent);
+	--color-accent-strong: var(--accent-strong);
+	--color-on-accent: var(--on-accent);
+	--color-border: var(--border);
+	--color-border-strong: var(--border-strong);
+
+	--font-display: "Zen Old Mincho", Georgia, serif;
+	--font-body: "Zen Kaku Gothic New", system-ui, -apple-system, sans-serif;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
 body {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  height: 100%;
-  background: transparent;
-  z-index: 1;
-  color: white;
-  font-family: 'Orbitron', sans-serif;
+	margin: 0;
 }
 
-input,
-textarea,
-button {
-  font-family: inherit;
+html:not([data-design="old"]) body {
+	background-color: var(--surface);
+	color: var(--ink);
+	font-family: var(--font-body);
+	caret-color: var(--accent);
+	-webkit-font-smoothing: antialiased;
+	transition:
+		background-color 320ms var(--ease-calm),
+		color 320ms var(--ease-calm);
 }
 
-button {
-  all: unset;
+html[data-design="old"],
+html[data-design="old"] body {
+	background-color: #1a1a1a;
+	color: white;
+	font-family: "Orbitron", sans-serif;
 }
 
-h1,
-h2,
-h3 {
-  padding-left: 25px;
-  padding-right: 25px;
+html[data-design="old"] .design-japandi,
+html:not([data-design="old"]) .design-old {
+	display: none;
 }
 
-#contact h2,
-#projects h2,
-#about h2 {
-  padding-bottom: 20px;
+.design-japandi,
+.design-japandi *,
+.design-japandi *::before,
+.design-japandi *::after {
+	box-sizing: border-box;
 }
 
-#tsparticles {
-  z-index: -1;
-  position: fixed;
-  left: 0;
-  top: 0;
-  height: 120%;
-  width: 100%;
-  background-color: #1a1a1a;
+.design-japandi {
+	min-height: 100svh;
+	background-color: var(--surface);
+	color: var(--ink);
+	font-family: var(--font-body);
+	caret-color: var(--accent);
+	-webkit-font-smoothing: antialiased;
+	transition:
+		background-color 320ms var(--ease-calm),
+		color 320ms var(--ease-calm);
 }
 
-#wrapper {
-  box-sizing: border-box;
-  left: 0;
-  right: 0;
-  top: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  margin: 10px;
-  text-align: center;
-  overflow-x: hidden;
+.design-japandi :where(h1, h2, h3, h4) {
+	margin: 0;
+	font-family: var(--font-display);
+	text-wrap: balance;
 }
 
-.logo img {
-  height: 25vh;
+.design-japandi :where(p) {
+	margin: 0;
+	text-wrap: pretty;
 }
 
-nav {
-  margin: 60px auto;
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  width: 100%;
+.design-japandi :where(ul, ol) {
+	margin: 0;
+	padding: 0;
+	list-style: none;
 }
 
-button:hover {
-  cursor: pointer;
+.design-japandi :where(a) {
+	color: inherit;
+	text-decoration: inherit;
+	text-underline-offset: 4px;
 }
 
-.btn {
-  margin: 15px;
-  border-radius: 3px;
-  text-align: center;
-  text-decoration: none;
-  color: white;
-  padding: 30px 60px;
-  font-size: 1rem;
-  background-color: #0909099c;
-  transition: 0.2s ease;
+.design-japandi :where(button) {
+	font: inherit;
+	color: inherit;
 }
 
-.btn:hover {
-  transform: scale(1.07);
+.design-japandi :where(img, svg) {
+	display: block;
+	max-width: 100%;
 }
 
-.btn:nth-child(even) {
-  border: 1px solid var(--primary-color);
+.design-japandi ::selection {
+	background-color: color-mix(in srgb, var(--accent) 24%, transparent);
+	color: var(--ink);
 }
 
-.btn:nth-child(even):hover {
-  background: var(--primary-color);
-  border: 1px solid white;
-  color: white;
-  text-decoration: none;
+.design-japandi :focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 3px;
+	border-radius: 2px;
 }
 
-.btn:nth-child(odd) {
-  border: 1px solid var(--secondary-color);
+.design-japandi * {
+	scrollbar-color: var(--border-strong) var(--surface);
+	scrollbar-width: thin;
 }
 
-.btn:nth-child(odd):hover {
-  background: var(--secondary-color);
-  border: 1px solid white;
-  text-decoration: none;
+/* Section navigation — fixed line slot animated via scaleX (zero layout shift) */
+.design-japandi .nav-link {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.75rem;
+	padding-block: 0.625rem;
+	font-size: 0.75rem;
+	font-weight: 500;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	color: var(--ink-muted);
+	transition: color 220ms var(--ease-calm);
 }
 
-.secondary-btn {
-  display: none;
-  position: fixed;
-  bottom: 0;
-  right: 0;
-  padding: 10px 15px;
-  z-index: 10;
-  border-radius: 5px;
-  background: none;
+.design-japandi .nav-link::before {
+	content: "";
+	display: block;
+	width: 2.5rem;
+	height: 1px;
+	background-color: var(--border-strong);
+	transform: scaleX(0.5);
+	transform-origin: left center;
+	transition:
+		transform 240ms var(--ease-calm),
+		background-color 220ms var(--ease-calm);
 }
 
-.project:nth-child(even) {
-  border: 1px solid var(--primary-color);
+.design-japandi .nav-link:hover,
+.design-japandi .nav-link[aria-current="location"] {
+	color: var(--ink);
 }
 
-.project:nth-child(odd) {
-  border: 1px solid var(--secondary-color);
+.design-japandi .nav-link:hover::before {
+	transform: scaleX(0.75);
+	background-color: var(--ink-secondary);
 }
 
-.project-container {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-around;
-  flex-flow: row wrap;
-  width: 100%;
+.design-japandi .nav-link[aria-current="location"]::before {
+	transform: scaleX(1);
+	background-color: var(--accent);
 }
 
-.project {
-  background-position: center;
-  background-size: cover;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  min-height: 250px;
-  margin: 30px;
-  width: 500px;
-  background-color: #0909099c;
-  border-radius: 5px;
-  -webkit-box-shadow: 0rem 0 1rem #000;
-  box-shadow: 0rem 0 1rem #000;
-  -webkit-transition: 0.4s ease-out;
-  transition: 0.4s ease-out;
-  position: relative;
+/* Subtle authored reveal for below-the-fold entries */
+.design-japandi .reveal {
+	opacity: 0;
+	transform: translateY(12px);
+	transition:
+		opacity 300ms var(--ease-calm),
+		transform 300ms var(--ease-calm);
 }
 
-.project:hover {
-  cursor: pointer;
+.design-japandi .reveal.is-visible {
+	opacity: 1;
+	transform: translateY(0);
 }
 
-.project:hover .btn-project {
-  z-index: 2;
+/* Minimal bottom-border form inputs */
+.design-japandi .portfolio-input {
+	width: 100%;
+	padding: 0.625rem 0.25rem;
+	font-size: 1rem;
+	line-height: 1.5;
+	color: var(--ink);
+	background-color: transparent;
+	border: 0;
+	border-bottom: 1px solid var(--border-strong);
+	border-radius: 0;
+	transition:
+		border-color 220ms var(--ease-calm),
+		background-color 220ms var(--ease-calm);
 }
 
-.overlay {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  border-radius: 5px;
-  transition: all 0.7s ease;
-  z-index: 1;
+.design-japandi .portfolio-input::placeholder {
+	color: var(--ink-muted);
+	opacity: 1;
 }
 
-.project:hover .overlay {
-  background-color: rgba(0, 0, 0, 0.8);
+.design-japandi .portfolio-input:hover {
+	border-bottom-color: var(--ink-secondary);
 }
 
-.project.btn {
-  padding: 30px 40px;
+.design-japandi .portfolio-input:focus-visible {
+	outline: none;
+	border-bottom-color: var(--accent);
+	box-shadow: 0 2px 0 0 var(--accent);
 }
 
-.btn-project {
-  z-index: -1;
-  height: 15px;
+/* Design switch view transitions */
+::view-transition-old(root) {
+	animation: design-out 480ms var(--ease-calm) both;
 }
 
-.project p {
-  position: relative;
-  z-index: 2;
-  padding: 7px;
+::view-transition-new(root) {
+	animation: design-in 480ms var(--ease-calm) both;
 }
 
-.projects p {
-  margin: auto;
-  z-index: 2;
-  max-width: 500px;
-  min-height: 40px;
-  padding-left: 25px;
-  padding-right: 25px;
+::view-transition-old(design-switcher),
+::view-transition-new(design-switcher) {
+	animation: none;
 }
 
-/* About */
-
-#about {
-  display: flex;
-  flex-direction: column;
-  text-align: center;
-  font-size: 1.1rem;
-  margin-bottom: 60px;
+@keyframes design-out {
+	to {
+		opacity: 0;
+		transform: scale(1.035) rotate(-0.6deg);
+		filter: blur(10px);
+	}
 }
 
-#about p {
-  text-align: justify;
-  padding: 30px;
+@keyframes design-in {
+	from {
+		opacity: 0;
+		transform: scale(0.965) rotate(0.6deg);
+		filter: blur(10px);
+	}
 }
 
-#contact {
-  width: 100%;
-}
-
-input,
-textarea {
-  width: 25%;
-  padding: 15px;
-  margin: 30px auto;
-  border: 2px solid transparent;
-}
-
-label {
-  display: block;
-}
-
-input:focus,
-textarea:focus {
-  border: 2px solid var(--secondary-color);
-}
-
-input:focus::placeholder,
-textarea:focus::placeholder {
-  color: transparent;
-}
-
-.submit {
-  padding: 20px;
-  font-size: 1rem;
-  margin: 70px auto 50px;
-}
-
-.submit:hover {
-  cursor: pointer;
-}
-
-.intro {
-  height: 200px;
-}
-
-@media only screen and (max-width: 768px) {
-  .project {
-    width: 90vw;
-    height: 250px;
-  }
-
-  .intro {
-    height: 300px;
-  }
-}
-
-@media only screen and (max-width: 960px) {
-  nav {
-    flex-flow: row wrap;
-  }
-
-  input,
-  textarea {
-    width: 70%;
-  }
-
-  .intro {
-    height: 250px;
-  }
-
-  #main,
-  #about,
-  #projects,
-  #contact {
-    height: 100%;
-  }
-
-  .btn-project {
-    padding: 20px 30px;
-  }
-}
-
-svg:hover {
-  fill: var(--secondary-color);
-  cursor: pointer;
-}
-
-svg {
-  fill: var(--primary-color);
-  width: 60px;
-  padding: 5px;
-}
-
-/* Resume page */
+/* Resume page (old design) */
 #resume {
-  background-color: #1a1a1a;
-  height: 100vh;
-  width: 100vw;
+	background-color: #1a1a1a;
+	color: white;
+	font-family: "Orbitron", sans-serif;
+	height: 100vh;
+	width: 100vw;
 }
 
 #resume h1 {
-  margin: 0;
-  padding: 2rem;
+	margin: 0;
+	padding: 2rem;
 }
 
 #resume a {
-  color: var(--primary-color);
+	color: #f55e5a;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	html:not([data-design="old"]) body,
+	.design-japandi {
+		transition: none;
+	}
+
+	.design-japandi .reveal {
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
+
+	.design-japandi .nav-link::before {
+		transition: none;
+	}
+
+	::view-transition-old(root),
+	::view-transition-new(root) {
+		animation-duration: 1ms;
+	}
 }

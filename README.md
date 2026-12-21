@@ -1,19 +1,29 @@
 # Nemanja Jakonić — Portfolio
 
-Personal portfolio rebuilt with **SvelteKit 3**, **Svelte 5** (runes), and **Vite 8**. The design is based on the original [new-portfolio](https://github.com/NemanjaJakonic/new-portfolio) Gatsby site: particle canvas background, Orbitron typography, project cards, technology icons, contact form, and resume download.
+Personal portfolio rebuilt with **SvelteKit 3**, **Svelte 5** (runes), **Vite 8**, and **Tailwind CSS v4**. The site combines the original [new-portfolio](https://github.com/NemanjaJakonic/new-portfolio) design with the Japandi redesign and lets visitors switch between them.
 
-## Tech Stack
+## Designs
 
-- **SvelteKit 3** with the **Netlify adapter**
-- **Svelte 5** runes
-- **Vite 8**
-- Plain local CSS and assets (no CMS or database required)
+A floating **New / Old** switch at the bottom center toggles between:
 
-## Content
+- **New (default):** Japandi-inspired layout with the Indigo palette, Zen typography, sticky section navigation, experience timeline, and project list.
+- **Old:** Classic portfolio design with particle canvas background, Orbitron typography, project cards, technology icons, and contact form.
 
-- Project data lives in [`src/lib/data/projects.json`](src/lib/data/projects.json).
-- Project images live in `static/images/projects/` (SvelteKit's public directory, served at `/images/projects/...`).
-- Site assets such as `logo.gif`, `favicon.ico`, and the resume PDF live in `static/`.
+The switch uses the browser View Transitions API for a smooth blur/scale transition, falls back cleanly when unsupported, respects `prefers-reduced-motion`, and remembers the selected design in `localStorage`.
+
+Both designs share the same local content:
+
+- Project data: [`src/lib/data/projects.json`](src/lib/data/projects.json)
+- Experience data: [`src/lib/data/experiences.json`](src/lib/data/experiences.json)
+- Images: `static/images/projects/` (SvelteKit's public directory, served at `/images/projects/...`)
+- Site assets: `static/logo.gif`, `static/favicon.ico`, and the resume PDF
+
+No CMS, database, or environment variables are required.
+
+## Branches
+
+- `master` / `new` — combined app with both designs and the New/Old switch
+- `old` — old-design version
 
 ## Local Development
 
@@ -48,5 +58,5 @@ No environment variables are required.
 
 ## Routes
 
-- `/` — portfolio home page
+- `/` — portfolio home page with New/Old design switch
 - `/resume` — resume download page (also available directly at `/Nemanja_Jakonic_resume.pdf`)

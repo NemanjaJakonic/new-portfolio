@@ -1,0 +1,16 @@
+[
+	{
+		"id": "3enIjOLnqni5XDrGFKKrRu",
+		"title": "Full Stack Developer",
+		"company": "NetComp Technologies",
+		"startDate": "2020-10-15",
+		"endDate": "",
+		"technologies": [
+			"PHP",
+			"MySQL",
+			"jQuery",
+			"Bootstrap"
+		],
+		"description": "As a Full-Stack Developer with expertise in PHP, MySQL, and Laravel, I have had the privilege of contributing to software solutions that significantly impact logistics, supply chain, and warehouse operations. My role involves developing innovative tools for route optimization, order processing, delivery tracking, inventory management, automated workflows, and real-time stock tracking within warehouses. \n\nWith a strong foundation in full-stack development, I am adept at building scalable applications and integrating third-party APIs to ensure seamless data flow between dispatching, fulfillment, and warehouse systems."
+	}
+]

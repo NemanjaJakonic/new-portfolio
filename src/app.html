@@ -1,18 +1,38 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-design="japandi">
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" href="%sveltekit.assets%/favicon.ico" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>Nemanja Jakonić</title>
+		<meta name="color-scheme" content="light dark" />
+		<title>Nemanja Jakonić — Full Stack Developer</title>
 		<meta
 			name="description"
-			content="Nemanja Jakonić, self-taught frontend developer from Novi Sad, Serbia"
+			content="Full-Stack Developer specializing in PHP, Laravel, MySQL, and JavaScript. Experience at NetComp Technologies and selected web engineering projects."
 		/>
+		<script>
+			(function () {
+				try {
+					var savedTheme = localStorage.getItem("theme");
+					var isDark =
+						savedTheme === "dark" ||
+						(!savedTheme &&
+							window.matchMedia("(prefers-color-scheme: dark)").matches);
+					document.documentElement.classList.toggle("dark", isDark);
+
+					var savedDesign = localStorage.getItem("design");
+					document.documentElement.dataset.design =
+						savedDesign === "old" ? "old" : "japandi";
+				} catch (e) {
+					document.documentElement.classList.add("dark");
+					document.documentElement.dataset.design = "japandi";
+				}
+			})();
+		</script>
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
-			href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap"
+			href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700&display=swap"
 			rel="stylesheet"
 		/>
 		<script

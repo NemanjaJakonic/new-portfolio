@@ -17,7 +17,9 @@
 		"@sveltejs/adapter-netlify": "^7.1.1",
 		"@sveltejs/kit": "^3.5.3",
 		"@sveltejs/vite-plugin-svelte": "^7.3.3",
+		"@tailwindcss/vite": "^4.3.5",
 		"svelte": "^5.63.0",
+		"tailwindcss": "^4.3.5",
 		"vite": "^8.4.5"
 	}
 }
