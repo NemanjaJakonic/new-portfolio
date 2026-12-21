@@ -99,4 +99,10 @@
 		outline: 2px solid #fff;
 		outline-offset: 2px;
 	}
+
+	@media (min-width: 1024px) {
+		.design-switcher {
+			bottom: 5.25rem;
+		}
+	}
 </style>
