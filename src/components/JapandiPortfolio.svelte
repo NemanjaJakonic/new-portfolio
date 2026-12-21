@@ -1,12 +1,10 @@
 <script>
-	import { onMount, tick } from "svelte";
-	import ContactForm from "./japandi/ContactForm.svelte";
+	import { onMount } from "svelte";
 	import ThemeToggle from "./japandi/ThemeToggle.svelte";
 	import { themeState } from "#lib/stores/theme.svelte.js";
 
 	let { projects = [], experiences = [] } = $props();
 
-	let showContactForm = $state(false);
 	let activeSection = $state("about");
 
 	const sections = [
@@ -15,18 +13,6 @@
 		{ id: "projects", label: "Projects" },
 	];
 
-	const socialLinks = [
-		{
-			id: "github",
-			label: "Nemanja Jakonić on GitHub (opens in new tab)",
-			url: "https://github.com/NemanjaJakonic",
-		},
-		{
-			id: "linkedin",
-			label: "Nemanja Jakonić on LinkedIn (opens in new tab)",
-			url: "https://www.linkedin.com/in/nemanja-jakoni%C4%87-521a341a1/",
-		},
-	];
 
 	/**
 	 * Safely extract a 4-digit year without local timezone shifts.
@@ -117,18 +103,6 @@
 		return () => spy.disconnect();
 	});
 
-	async function toggleContactForm() {
-		showContactForm = !showContactForm;
-		if (showContactForm) {
-			await tick();
-			document.getElementById("contact-name")?.focus();
-		}
-	}
-
-	async function handleContactClose() {
-		await tick();
-		document.getElementById("contact-toggle-btn")?.focus();
-	}
 
 	const currentYear = new Date().getFullYear();
 </script>
@@ -200,77 +174,10 @@
 					</nav>
 				</div>
 
-				<div class="mt-2 lg:mt-10">
-					<div class="flex flex-wrap items-center gap-2">
-						{#each socialLinks as link (link.id)}
-							<a
-								href={link.url}
-								target="_blank"
-								rel="noopener noreferrer"
-								aria-label={link.label}
-								class="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink-secondary transition-colors duration-200 hover:bg-surface-subtle hover:text-ink"
-							>
-								{#if link.id === "github"}
-									<svg
-										class="h-5 w-5"
-										viewBox="0 0 24 24"
-										fill="currentColor"
-										aria-hidden="true"
-									>
-										<path
-											d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
-										/>
-									</svg>
-								{:else}
-									<svg
-										class="h-5 w-5"
-										viewBox="0 0 24 24"
-										fill="currentColor"
-										aria-hidden="true"
-									>
-										<path
-											d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286ZM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065Zm1.782 13.019H3.555V9h3.564v11.452ZM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003Z"
-										/>
-									</svg>
-								{/if}
-							</a>
-						{/each}
-
-						<button
-							id="contact-toggle-btn"
-							type="button"
-							onclick={toggleContactForm}
-							aria-expanded={showContactForm}
-							aria-controls="contact-form-panel"
-							class="ml-2 inline-flex min-h-11 items-center gap-2 border border-accent px-4 text-xs font-medium tracking-[0.18em] uppercase text-accent transition-colors duration-200 hover:bg-accent hover:text-on-accent cursor-pointer"
-						>
-							<svg
-								class="h-3.5 w-3.5"
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								stroke-width="2"
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								aria-hidden="true"
-							>
-								<rect width="20" height="16" x="2" y="4" rx="2" />
-								<path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-							</svg>
-							{showContactForm ? "Close" : "Contact"}
-						</button>
-					</div>
-
-					<ContactForm
-						bind:isOpen={showContactForm}
-						id="contact-form-panel"
-						onclose={handleContactClose}
-					/>
-				</div>
 			</header>
 
 			<!-- Right scrollable content -->
-			<main id="main" class="w-full pb-20 lg:w-[56%] lg:pt-24">
+			<main id="main" class="w-full pb-4 lg:w-[56%] lg:pt-24">
 				<!-- About -->
 				<section id="about" class="scroll-mt-24 pt-2 pb-14 lg:pb-20">
 					<h2 class="sr-only">About</h2>
@@ -513,36 +420,114 @@
 					{/if}
 				</section>
 
-				<!-- Footer -->
-				<footer class="mt-8 border-t border-border pt-8 text-sm text-ink-muted">
+				<!-- Sticky footer -->
+				<footer
+					class="sticky bottom-0 z-20 mt-8 border-t border-border bg-surface/95 pt-3 pb-16 text-xs text-ink-muted backdrop-blur-md lg:pb-3"
+				>
 					<div
-						class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
+						class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
 					>
 						<p>© {currentYear} Nemanja Jakonić</p>
-						<div class="flex flex-wrap items-center gap-4">
+						<nav
+							aria-label="Footer links"
+							class="flex flex-wrap items-center gap-x-3 gap-y-1"
+						>
 							<a
 								href="https://github.com/NemanjaJakonic"
 								target="_blank"
 								rel="noopener noreferrer"
-								class="inline-flex min-h-11 items-center text-ink-secondary transition-colors duration-200 hover:text-accent"
+								class="inline-flex min-h-9 items-center gap-1.5 whitespace-nowrap text-ink-secondary transition-colors duration-200 hover:text-accent"
 							>
+								<svg
+									class="h-3.5 w-3.5 shrink-0"
+									viewBox="0 0 24 24"
+									fill="currentColor"
+									aria-hidden="true"
+								>
+									<path
+										d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+									/>
+								</svg>
 								GitHub
+							</a>
+							<a
+								href="https://gitlab.com/NemanjaJakonic"
+								target="_blank"
+								rel="noopener noreferrer"
+								class="inline-flex min-h-9 items-center gap-1.5 whitespace-nowrap text-ink-secondary transition-colors duration-200 hover:text-accent"
+							>
+								<svg
+									class="h-3.5 w-3.5 shrink-0"
+									viewBox="0 0 24 24"
+									fill="currentColor"
+									aria-hidden="true"
+								>
+									<path
+										d="m23.6004 9.5927-.0337-.0862L20.3.9814a.851.851 0 0 0-.3362-.405.8748.8748 0 0 0-.9997.0539.8748.8748 0 0 0-.29.4399l-2.2055 6.748H7.5375l-2.2057-6.748a.8573.8573 0 0 0-.29-.4412.8748.8748 0 0 0-.9997-.0537.8585.8585 0 0 0-.3362.4049L.4332 9.5015l-.0325.0862a6.0657 6.0657 0 0 0 2.0119 7.0105l.0113.0087.03.0213 4.976 3.7264 2.462 1.8633 1.4995 1.1321a1.0085 1.0085 0 0 0 1.2197 0l1.4995-1.1321 2.4619-1.8633 5.006-3.7489.0125-.01a6.0682 6.0682 0 0 0 2.0094-7.003z"
+									/>
+								</svg>
+								GitLab
 							</a>
 							<a
 								href="https://www.linkedin.com/in/nemanja-jakoni%C4%87-521a341a1/"
 								target="_blank"
 								rel="noopener noreferrer"
-								class="inline-flex min-h-11 items-center text-ink-secondary transition-colors duration-200 hover:text-accent"
+								class="inline-flex min-h-9 items-center gap-1.5 whitespace-nowrap text-ink-secondary transition-colors duration-200 hover:text-accent"
 							>
+								<svg
+									class="h-3.5 w-3.5 shrink-0"
+									viewBox="0 0 24 24"
+									fill="currentColor"
+									aria-hidden="true"
+								>
+									<path
+										d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286ZM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065Zm1.782 13.019H3.555V9h3.564v11.452ZM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003Z"
+									/>
+								</svg>
 								LinkedIn
 							</a>
 							<a
-								href="#about"
-								class="inline-flex min-h-11 items-center text-ink-secondary transition-colors duration-200 hover:text-accent"
+								href="/Nemanja_Jakonic_resume.pdf"
+								download
+								class="inline-flex min-h-9 items-center gap-1.5 whitespace-nowrap text-ink-secondary transition-colors duration-200 hover:text-accent"
 							>
+								<svg
+									class="h-3.5 w-3.5 shrink-0"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="1.8"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									aria-hidden="true"
+								>
+									<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+									<path d="M14 2v6h6" />
+									<path d="M8 13h8" />
+									<path d="M8 17h5" />
+								</svg>
+								Resume
+							</a>
+							<a
+								href="#about"
+								class="inline-flex min-h-9 items-center gap-1.5 whitespace-nowrap text-ink-secondary transition-colors duration-200 hover:text-accent"
+							>
+								<svg
+									class="h-3.5 w-3.5 shrink-0"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="1.8"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									aria-hidden="true"
+								>
+									<path d="M12 19V5" />
+									<path d="m5 12 7-7 7 7" />
+								</svg>
 								Back to top
 							</a>
-						</div>
+						</nav>
 					</div>
 				</footer>
 			</main>

@@ -37,7 +37,7 @@
 <style>
 	.design-switcher {
 		position: fixed;
-		left: 50%;
+		left: 1.25rem;
 		bottom: 1.25rem;
 		z-index: 70;
 		display: flex;
@@ -51,7 +51,6 @@
 			0 18px 45px rgba(0, 0, 0, 0.35),
 			inset 0 1px 0 rgba(255, 255, 255, 0.08);
 		backdrop-filter: blur(16px);
-		transform: translateX(-50%);
 		view-transition-name: design-switcher;
 		font-family: "Zen Kaku Gothic New", system-ui, -apple-system, sans-serif;
 	}
