@@ -5,9 +5,10 @@
 	min-height: 100vh;
 	color: white;
 	font-family: "Orbitron", sans-serif;
-	background: transparent;
+	background: #1a1a1a;
 	position: relative;
 	z-index: 1;
+	isolation: isolate;
 }
 
 .design-old *,
@@ -40,7 +41,7 @@
 }
 
 .design-old #tsparticles {
-	z-index: 0;
+	z-index: -1;
 	position: fixed;
 	left: 0;
 	top: 0;
@@ -51,7 +52,6 @@
 
 .design-old #wrapper {
 	position: relative;
-	z-index: 1;
 	box-sizing: border-box;
 	left: 0;
 	right: 0;

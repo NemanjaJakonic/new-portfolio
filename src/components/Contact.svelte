@@ -41,7 +41,9 @@
 	}
 
 	function scrollToTop() {
-		document.querySelector("#wrapper")?.scrollIntoView({ behavior: "smooth" });
+		document
+			.querySelector(".design-old #wrapper")
+			?.scrollIntoView({ behavior: "smooth" });
 	}
 </script>
 

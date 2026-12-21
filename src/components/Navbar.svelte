@@ -4,7 +4,9 @@
 	 * @param {string} selector
 	 */
 	function scrollTo(selector) {
-		document.querySelector(selector)?.scrollIntoView({ behavior: "smooth" });
+		document
+			.querySelector(`.design-old ${selector}`)
+			?.scrollIntoView({ behavior: "smooth" });
 	}
 </script>
 
