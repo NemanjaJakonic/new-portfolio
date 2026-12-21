@@ -38,6 +38,20 @@
 	}
 
 	/**
+	 * Format an ISO date as a short month + year label.
+	 * @param {string} dateStr
+	 */
+	function formatProjectDate(dateStr) {
+		const match = /^(\d{4})-(\d{2})/.exec(dateStr ?? "");
+		if (!match) return dateStr ?? "";
+		return new Intl.DateTimeFormat("en-US", {
+			month: "short",
+			year: "numeric",
+			timeZone: "UTC",
+		}).format(new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, 1)));
+	}
+
+	/**
 	 * Svelte 5 attachment to gently reveal below-the-fold entries once.
 	 * Leaves content visible immediately when reduced motion is preferred.
 	 * @param {HTMLElement} node
@@ -402,11 +416,23 @@
 										{/if}
 
 										<div class="min-w-0 flex-1">
-											<h3
-												class="mb-2 font-display text-xl font-bold text-ink transition-colors duration-200 lg:group-hover/project:text-accent"
+											<div
+												class="mb-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1"
 											>
-												{project.title}
-											</h3>
+												<h3
+													class="font-display text-xl font-bold text-ink transition-colors duration-200 lg:group-hover/project:text-accent"
+												>
+													{project.title}
+												</h3>
+												{#if project.date}
+													<time
+														datetime={project.date}
+														class="shrink-0 text-xs tracking-[0.12em] uppercase text-ink-muted tabular-nums"
+													>
+														{formatProjectDate(project.date)}
+													</time>
+												{/if}
+											</div>
 
 											{#if project.description}
 												<p

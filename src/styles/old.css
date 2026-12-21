@@ -210,6 +210,14 @@
 	padding-right: 25px;
 }
 
+.design-old .project-date {
+	font-size: 0.8rem;
+	font-weight: 400;
+	letter-spacing: 0.04em;
+	color: #93b1a6;
+	white-space: nowrap;
+}
+
 .design-old #about {
 	display: flex;
 	flex-direction: column;

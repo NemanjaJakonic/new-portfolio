@@ -3,6 +3,20 @@
 
 	let { projects = [] } = $props();
 	let hoveredId = $state(null);
+
+	/**
+	 * Format an ISO date as a short month + year label.
+	 * @param {string} dateStr
+	 */
+	function formatProjectDate(dateStr) {
+		const match = /^(\d{4})-(\d{2})/.exec(dateStr ?? "");
+		if (!match) return dateStr ?? "";
+		return new Intl.DateTimeFormat("en-US", {
+			month: "short",
+			year: "numeric",
+			timeZone: "UTC",
+		}).format(new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, 1)));
+	}
 </script>
 
 <section id="projects">
@@ -10,7 +24,11 @@
 	<div class="project-container">
 		{#each projects as project (project.id)}
 			<div class="projects">
-				<h3>{project.title}</h3>
+				<h3>
+					{project.title}{#if project.date}<span class="project-date">
+						· {formatProjectDate(project.date)}</span
+					>{/if}
+				</h3>
 				<p>{project.technologiesText || project.technologies?.join(", ")}</p>
 				<div
 					class="project"

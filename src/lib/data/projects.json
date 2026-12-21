@@ -14,7 +14,8 @@
 		"code": "https://github.com/NemanjaJakonic/job-listings",
 		"demo": "https://joblistings.up.railway.app/",
 		"live": null,
-		"image": "/images/projects/job-listings.png"
+		"image": "/images/projects/job-listings.png",
+		"date": "2020-10-19"
 	},
 	{
 		"id": "6tGebeUETg8focsH7NjMZ5",
@@ -31,7 +32,8 @@
 		"code": "https://github.com/NemanjaJakonic/rockpaperscissors",
 		"demo": "https://rockpaperscissors-nemanja.netlify.app",
 		"live": null,
-		"image": "/images/projects/rock-paper-scissors.jpg"
+		"image": "/images/projects/rock-paper-scissors.jpg",
+		"date": "2020-05-07"
 	},
 	{
 		"id": "6RVsq34XINiZClArnGgWrs",
@@ -45,7 +47,8 @@
 		"code": "https://github.com/NemanjaJakonic/LyricsApp",
 		"demo": "https://lyricsapp-nemanja.netlify.app/",
 		"live": null,
-		"image": "/images/projects/lyrics-app.jpg"
+		"image": "/images/projects/lyrics-app.jpg",
+		"date": "2020-04-09"
 	},
 	{
 		"id": "4GVQqA0jWojKuqAsfRWPjr",
@@ -60,7 +63,8 @@
 		"code": "https://github.com/NemanjaJakonic/weatherJS",
 		"demo": "https://nemanja-weatherjs.netlify.app/",
 		"live": null,
-		"image": "/images/projects/weather-js.jpg"
+		"image": "/images/projects/weather-js.jpg",
+		"date": "2020-04-09"
 	},
 	{
 		"id": "3ok7bSyAo3xfuTLMQpPFpq",
@@ -76,7 +80,8 @@
 		"code": "https://github.com/NemanjaJakonic/budget-app-mern",
 		"demo": "https://budget-app-mern.up.railway.app/",
 		"live": null,
-		"image": "/images/projects/budget-app.jpg"
+		"image": "/images/projects/budget-app.jpg",
+		"date": "2020-04-08"
 	},
 	{
 		"id": "OpbGXmtpgXVzS3DAI2Cbb",
@@ -92,7 +97,8 @@
 		"code": "https://github.com/NemanjaJakonic/kokoro",
 		"demo": "https://kokoro.netlify.app/",
 		"live": null,
-		"image": "/images/projects/kokoro.jpg"
+		"image": "/images/projects/kokoro.jpg",
+		"date": "2020-04-08"
 	},
 	{
 		"id": "1J2UOj18vgIQYrZnKaUipJ",
@@ -108,7 +114,8 @@
 		"code": "https://github.com/NemanjaJakonic/laravel-blog",
 		"demo": "https://laravel-blog-nemanja.herokuapp.com",
 		"live": null,
-		"image": "/images/projects/laravel-blog.jpg"
+		"image": "/images/projects/laravel-blog.jpg",
+		"date": "2020-04-08"
 	},
 	{
 		"id": "3148cnfqTP6gZVsZTOVzQ2",
@@ -125,6 +132,7 @@
 		"code": null,
 		"demo": null,
 		"live": "http://kompletdizajn.rs",
-		"image": "/images/projects/komplet-design.jpg"
+		"image": "/images/projects/komplet-design.jpg",
+		"date": "2020-04-08"
 	}
 ]

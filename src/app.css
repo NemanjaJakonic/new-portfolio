@@ -51,103 +51,128 @@
 	--font-body: "Zen Kaku Gothic New", system-ui, -apple-system, sans-serif;
 }
 
-html {
-	scroll-behavior: smooth;
-}
+@layer base {
+	html {
+		scroll-behavior: smooth;
+	}
 
-body {
-	margin: 0;
-}
+	body {
+		margin: 0;
+	}
 
-html:not([data-design="old"]) body {
-	background-color: var(--surface);
-	color: var(--ink);
-	font-family: var(--font-body);
-	caret-color: var(--accent);
-	-webkit-font-smoothing: antialiased;
-	transition:
-		background-color 320ms var(--ease-calm),
-		color 320ms var(--ease-calm);
-}
+	html:not([data-design="old"]) body {
+		background-color: var(--surface);
+		color: var(--ink);
+		font-family: var(--font-body);
+		line-height: 1.5;
+		caret-color: var(--accent);
+		-webkit-font-smoothing: antialiased;
+		transition:
+			background-color 320ms var(--ease-calm),
+			color 320ms var(--ease-calm);
+	}
 
-html[data-design="old"],
-html[data-design="old"] body {
-	background-color: #1a1a1a;
-	color: white;
-	font-family: "Orbitron", sans-serif;
-}
+	html[data-design="old"],
+	html[data-design="old"] body {
+		background-color: #1a1a1a;
+		color: white;
+		font-family: "Orbitron", sans-serif;
+	}
 
-html[data-design="old"] .design-japandi,
-html:not([data-design="old"]) .design-old {
-	display: none;
-}
+	html[data-design="old"] .design-japandi,
+	html:not([data-design="old"]) .design-old {
+		display: none;
+	}
 
-.design-japandi,
-.design-japandi *,
-.design-japandi *::before,
-.design-japandi *::after {
-	box-sizing: border-box;
-}
+	.design-japandi,
+	.design-japandi *,
+	.design-japandi *::before,
+	.design-japandi *::after {
+		box-sizing: border-box;
+	}
 
-.design-japandi {
-	min-height: 100svh;
-	background-color: var(--surface);
-	color: var(--ink);
-	font-family: var(--font-body);
-	caret-color: var(--accent);
-	-webkit-font-smoothing: antialiased;
-	transition:
-		background-color 320ms var(--ease-calm),
-		color 320ms var(--ease-calm);
-}
+	.design-japandi {
+		min-height: 100svh;
+		background-color: var(--surface);
+		color: var(--ink);
+		font-family: var(--font-body);
+		font-size: 1rem;
+		line-height: 1.5;
+		caret-color: var(--accent);
+		-webkit-font-smoothing: antialiased;
+		transition:
+			background-color 320ms var(--ease-calm),
+			color 320ms var(--ease-calm);
+	}
 
-.design-japandi :where(h1, h2, h3, h4) {
-	margin: 0;
-	font-family: var(--font-display);
-	text-wrap: balance;
-}
+	.design-japandi *,
+	.design-japandi *::before,
+	.design-japandi *::after {
+		border: 0 solid;
+	}
 
-.design-japandi :where(p) {
-	margin: 0;
-	text-wrap: pretty;
-}
+	.design-japandi :where(h1, h2, h3, h4) {
+		margin: 0;
+		font-size: inherit;
+		font-weight: inherit;
+		font-family: var(--font-display);
+		text-wrap: balance;
+	}
 
-.design-japandi :where(ul, ol) {
-	margin: 0;
-	padding: 0;
-	list-style: none;
-}
+	.design-japandi :where(p) {
+		margin: 0;
+		text-wrap: pretty;
+	}
 
-.design-japandi :where(a) {
-	color: inherit;
-	text-decoration: inherit;
-	text-underline-offset: 4px;
-}
+	.design-japandi :where(ul, ol, menu) {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
 
-.design-japandi :where(button) {
-	font: inherit;
-	color: inherit;
-}
+	.design-japandi :where(a) {
+		color: inherit;
+		text-decoration: inherit;
+		text-underline-offset: 4px;
+	}
 
-.design-japandi :where(img, svg) {
-	display: block;
-	max-width: 100%;
-}
+	.design-japandi :where(button, input, select, optgroup, textarea) {
+		margin: 0;
+		padding: 0;
+		font: inherit;
+		font-feature-settings: inherit;
+		font-variation-settings: inherit;
+		letter-spacing: inherit;
+		color: inherit;
+		background-color: transparent;
+		border-radius: 0;
+	}
 
-.design-japandi ::selection {
-	background-color: color-mix(in srgb, var(--accent) 24%, transparent);
-	color: var(--ink);
-}
+	.design-japandi :where(img, svg, video, canvas, audio, iframe, embed, object) {
+		display: block;
+		vertical-align: middle;
+	}
 
-.design-japandi :focus-visible {
-	outline: 2px solid var(--accent);
-	outline-offset: 3px;
-	border-radius: 2px;
-}
+	.design-japandi :where(img, video) {
+		max-width: 100%;
+		height: auto;
+	}
 
-.design-japandi * {
-	scrollbar-color: var(--border-strong) var(--surface);
-	scrollbar-width: thin;
+	.design-japandi ::selection {
+		background-color: color-mix(in srgb, var(--accent) 24%, transparent);
+		color: var(--ink);
+	}
+
+	.design-japandi :focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 3px;
+		border-radius: 2px;
+	}
+
+	.design-japandi * {
+		scrollbar-color: var(--border-strong) var(--surface);
+		scrollbar-width: thin;
+	}
 }
 
 /* Section navigation — fixed line slot animated via scaleX (zero layout shift) */
