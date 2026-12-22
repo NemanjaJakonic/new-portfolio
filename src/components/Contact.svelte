@@ -124,7 +124,6 @@
 			onclick={scrollToTop}
 		>
 			<svg
-				class="h-4 w-4"
 				viewBox="0 0 24 24"
 				fill="none"
 				stroke="currentColor"

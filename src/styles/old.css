@@ -129,6 +129,19 @@
 	background: none;
 }
 
+.design-old .secondary-btn svg {
+	width: 18px;
+	height: 18px;
+	padding: 0;
+	fill: none;
+	stroke: currentColor;
+}
+
+.design-old .secondary-btn:hover svg {
+	fill: none;
+	stroke: var(--secondary-color);
+}
+
 .design-old .project:nth-child(even) {
 	border: 1px solid var(--primary-color);
 }
