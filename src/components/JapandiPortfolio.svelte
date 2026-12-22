@@ -72,34 +72,60 @@
 	}
 
 	onMount(() => {
-		if (!("IntersectionObserver" in window)) {
-			return;
-		}
-
 		const elements = sections
 			.map((s) => document.querySelector(`.design-japandi #${s.id}`))
 			.filter((el) => el !== null);
 
 		if (elements.length === 0) return;
 
-		const spy = new IntersectionObserver(
-			(entries) => {
-				const visible = entries
-					.filter((entry) => entry.isIntersecting)
-					.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-				if (visible.length > 0 && visible[0].target.id) {
-					activeSection = visible[0].target.id;
+		let frame = 0;
+
+		const updateActiveSection = () => {
+			frame = 0;
+			const doc = document.documentElement;
+			const atBottom =
+				window.scrollY + window.innerHeight >= doc.scrollHeight - 2;
+
+			if (atBottom) {
+				activeSection = elements[elements.length - 1].id;
+				return;
+			}
+
+			const probe = window.scrollY + window.innerHeight * 0.35;
+			let current = elements[0].id;
+
+			for (const el of elements) {
+				if (el.getBoundingClientRect().top + window.scrollY <= probe) {
+					current = el.id;
+				} else {
+					break;
 				}
-			},
-			{ rootMargin: "-20% 0px -55% 0px", threshold: 0 }
-		);
+			}
 
-		for (const el of elements) {
-			spy.observe(el);
-		}
+			activeSection = current;
+		};
 
-		return () => spy.disconnect();
+		const onScroll = () => {
+			if (!frame) frame = requestAnimationFrame(updateActiveSection);
+		};
+
+		updateActiveSection();
+		window.addEventListener("scroll", onScroll, { passive: true });
+		window.addEventListener("resize", onScroll);
+
+		return () => {
+			if (frame) cancelAnimationFrame(frame);
+			window.removeEventListener("scroll", onScroll);
+			window.removeEventListener("resize", onScroll);
+		};
 	});
+
+	function scrollToTop(event) {
+		event.preventDefault();
+		const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+		window.scrollTo({ top: 0, left: 0, behavior: reduce ? "auto" : "smooth" });
+		history.replaceState(null, "", window.location.pathname + window.location.search);
+	}
 
 
 	const currentYear = new Date().getFullYear();
@@ -119,7 +145,7 @@
 	<meta property="og:type" content="website" />
 </svelte:head>
 
-<div class="design-japandi min-h-svh">
+<div id="top" class="design-japandi min-h-svh">
 	<a
 		href="#main"
 		class="fixed top-4 left-4 z-[60] -translate-y-24 rounded-sm bg-accent px-4 py-2.5 text-sm font-medium text-on-accent shadow-md transition-transform duration-150 focus:top-20 focus:translate-y-0"
@@ -158,6 +184,7 @@
 									<a
 										href="#{section.id}"
 										class="nav-link"
+										onclick={() => (activeSection = section.id)}
 										aria-current={activeSection === section.id
 											? "location"
 											: undefined}
@@ -422,13 +449,13 @@
 
 			<!-- Sticky footer -->
 			<footer
-				class="sticky bottom-0 z-20 mt-8 border-t border-border bg-surface/95 pt-2 pb-2 text-[11px] text-ink-muted backdrop-blur-md sm:pt-4 sm:pb-4 sm:text-sm lg:col-span-2"
+				class="sticky bottom-0 z-20 -mx-6 mt-8 border-t border-border bg-surface/95 px-3 pt-2 pb-2 text-[13px] text-ink-muted backdrop-blur-md sm:-mx-8 sm:px-6 sm:pt-4 sm:pb-4 sm:text-sm lg:col-span-2 lg:mx-0 lg:px-0"
 			>
 				<div class="japandi-footer-inner">
 					<p class="japandi-footer-copy whitespace-nowrap">© {currentYear} Nemanja Jakonić</p>
 					<nav
 						aria-label="Footer links"
-						class="japandi-footer-links flex items-center gap-x-2.5 gap-y-1 sm:gap-x-5"
+						class="japandi-footer-links flex flex-wrap items-center gap-x-2.5 gap-y-1 sm:gap-x-5"
 					>
 						<a
 							href="https://github.com/NemanjaJakonic"
@@ -437,7 +464,7 @@
 							class="inline-flex min-h-7 items-center gap-1 whitespace-nowrap text-ink-secondary transition-colors duration-200 hover:text-accent sm:min-h-10 sm:gap-2"
 						>
 							<svg
-								class="h-3 w-3 shrink-0 sm:h-4 sm:w-4"
+								class="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4"
 								viewBox="0 0 24 24"
 								fill="currentColor"
 								aria-hidden="true"
@@ -455,7 +482,7 @@
 							class="inline-flex min-h-7 items-center gap-1 whitespace-nowrap text-ink-secondary transition-colors duration-200 hover:text-accent sm:min-h-10 sm:gap-2"
 						>
 							<svg
-								class="h-3 w-3 shrink-0 sm:h-4 sm:w-4"
+								class="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4"
 								viewBox="0 0 24 24"
 								fill="currentColor"
 								aria-hidden="true"
@@ -473,7 +500,7 @@
 							class="inline-flex min-h-7 items-center gap-1 whitespace-nowrap text-ink-secondary transition-colors duration-200 hover:text-accent sm:min-h-10 sm:gap-2"
 						>
 							<svg
-								class="h-3 w-3 shrink-0 sm:h-4 sm:w-4"
+								class="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4"
 								viewBox="0 0 24 24"
 								fill="currentColor"
 								aria-hidden="true"
@@ -490,7 +517,7 @@
 							class="inline-flex min-h-7 items-center gap-1 whitespace-nowrap text-ink-secondary transition-colors duration-200 hover:text-accent sm:min-h-10 sm:gap-2"
 						>
 							<svg
-								class="h-3 w-3 shrink-0 sm:h-4 sm:w-4"
+								class="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4"
 								viewBox="0 0 24 24"
 								fill="none"
 								stroke="currentColor"
@@ -508,11 +535,12 @@
 						</a>
 					</nav>
 					<a
-						href="#about"
+						href="#top"
+						onclick={scrollToTop}
 						class="japandi-footer-top inline-flex min-h-7 items-center justify-end gap-1 whitespace-nowrap text-ink-secondary transition-colors duration-200 hover:text-accent sm:min-h-10 sm:gap-2"
 					>
 						<svg
-							class="h-3 w-3 shrink-0 sm:h-4 sm:w-4"
+							class="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4"
 							viewBox="0 0 24 24"
 							fill="none"
 							stroke="currentColor"
