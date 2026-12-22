@@ -1,5 +1,6 @@
 <script>
 	import { onMount } from "svelte";
+	import { goto } from "$app/navigation";
 	import ContactSection from "./japandi/ContactSection.svelte";
 
 	let { projects = [], experiences = [] } = $props();
@@ -124,7 +125,13 @@
 		event.preventDefault();
 		const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 		window.scrollTo({ top: 0, left: 0, behavior: reduce ? "auto" : "smooth" });
-		history.replaceState(null, "", window.location.pathname + window.location.search);
+		if (window.location.hash) {
+			goto(window.location.pathname + window.location.search, {
+				replace: true,
+				shallow: true,
+				reset: false,
+			}).catch(() => {});
+		}
 	}
 
 
@@ -157,7 +164,7 @@
 		<div class="flex flex-col lg:grid lg:grid-cols-[44fr_56fr] lg:gap-x-16">
 			<!-- Left sticky header -->
 			<header
-				class="flex w-full flex-col pt-16 pb-10 pr-14 lg:sticky lg:top-0 lg:h-svh lg:justify-between lg:overflow-y-auto lg:py-16 lg:pr-0"
+				class="flex w-full flex-col pt-24 pb-2 pr-14 lg:sticky lg:top-0 lg:h-svh lg:justify-between lg:overflow-y-auto lg:py-16 lg:pr-0"
 			>
 				<div>
 					<h1
@@ -171,7 +178,7 @@
 						Full Stack Developer
 					</p>
 					<p
-						class="mb-8 max-w-[38ch] text-base leading-relaxed text-ink-secondary"
+						class="mb-0 max-w-[38ch] text-base leading-relaxed text-ink-secondary lg:mb-8"
 					>
 						I build reliable full-stack web applications with PHP, Laravel, and
 						MySQL: from APIs and databases to clean interfaces.
@@ -202,8 +209,13 @@
 			<!-- Right scrollable content -->
 			<main id="main" class="w-full pb-4 lg:pt-24">
 				<!-- About -->
-				<section id="about" class="scroll-mt-24 pt-2 pb-14 lg:pb-20">
-					<h2 class="sr-only">About</h2>
+				<section
+					id="about"
+					class="portfolio-section portfolio-section--first"
+				>
+					<div class="portfolio-section-heading">
+						<h2>About</h2>
+					</div>
 					<div
 						class="max-w-[65ch] space-y-5 text-base leading-relaxed text-ink-secondary"
 					>
@@ -236,12 +248,16 @@
 				</section>
 
 				<!-- Experience -->
-				<section id="experience" class="scroll-mt-24 pt-6 pb-16 lg:pb-24">
-					<h2
-						class="mb-8 text-sm font-medium tracking-[0.22em] uppercase text-accent"
-					>
-						Experience
-					</h2>
+				<section id="experience" class="portfolio-section">
+					<div class="portfolio-section-heading">
+						<h2>Experience</h2>
+						{#if experiences.length > 0}
+							<span class="portfolio-section-meta">
+								{experiences.length}
+								{experiences.length === 1 ? "role" : "roles"}
+							</span>
+						{/if}
+					</div>
 
 					{#if experiences.length === 0}
 						<p class="text-sm text-ink-muted">No experience entries yet.</p>
@@ -309,15 +325,16 @@
 				</section>
 
 				<!-- Projects -->
-				<section
-					id="projects"
-					class="group/projects scroll-mt-24 pt-6 pb-16"
-				>
-					<h2
-						class="mb-8 text-sm font-medium tracking-[0.22em] uppercase text-accent"
-					>
-						Projects
-					</h2>
+				<section id="projects" class="portfolio-section group/projects">
+					<div class="portfolio-section-heading">
+						<h2>Projects</h2>
+						{#if projects.length > 0}
+							<span class="portfolio-section-meta">
+								{projects.length}
+								{projects.length === 1 ? "project" : "projects"}
+							</span>
+						{/if}
+					</div>
 
 					{#if projects.length === 0}
 						<p class="text-sm text-ink-muted">No projects yet.</p>

@@ -260,6 +260,52 @@ html[data-design="old"] .theme-toggle {
 	transform: translateY(0);
 }
 
+/* Shared section shell: hairline chapter divider and consistent vertical rhythm */
+.design-japandi .portfolio-section {
+	border-top: 1px solid var(--border);
+	scroll-margin-top: 6rem;
+	padding-block: 2.5rem 3rem;
+}
+
+.design-japandi .portfolio-section--first {
+	border-top: 0;
+}
+
+.design-japandi .portfolio-section-heading {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-bottom: 1.5rem;
+	font-size: 0.875rem;
+	font-weight: 500;
+	letter-spacing: 0.22em;
+	text-transform: uppercase;
+	color: var(--accent);
+}
+
+.design-japandi .portfolio-section-meta {
+	font-size: 0.75rem;
+	font-weight: 500;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--ink-muted);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+	.design-japandi .portfolio-section-heading {
+		margin-bottom: 2rem;
+	}
+}
+
+@media (min-width: 1024px) {
+	.design-japandi .portfolio-section {
+		padding-block: 4rem 5rem;
+	}
+}
+
 /* Minimal bottom-border form inputs */
 .design-japandi .portfolio-input {
 	width: 100%;

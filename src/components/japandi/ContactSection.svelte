@@ -53,7 +53,10 @@
 	}
 </script>
 
-<section id="contact" class="scroll-mt-24 pt-6 pb-16">
+<section
+	id="contact"
+	class="scroll-mt-24 -mx-6 border-y border-border bg-surface-subtle/70 px-6 pt-10 pb-12 sm:-mx-8 sm:px-8 lg:mx-0 lg:px-8 lg:pt-14 lg:pb-16"
+>
 	<h2
 		class="mb-8 text-sm font-medium tracking-[0.22em] uppercase text-accent"
 	>
